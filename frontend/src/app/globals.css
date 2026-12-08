@@ -269,3 +269,64 @@
 @media (prefers-reduced-motion: reduce) {
   .christmas-snow { display: none; }
 }
+
+/* ── Christmas train banner (homepage, above the symposium) ── */
+.xmas-hero{
+  --xm-sky1:#3a0912; --xm-sky2:#5e0f20; --xm-sky3:#8e1a2e;
+  --xm-snow:#fbf1f3; --xm-page:#FAFAF8; /* colour of the section directly below */
+  --xm-gold:#ffd166; --xm-h:clamp(100px,14vw,190px);
+  position:relative;width:100%;height:clamp(300px,34vw,440px);overflow:hidden;isolation:isolate;
+  background:linear-gradient(var(--xm-sky1) 0%,var(--xm-sky2) 52%,var(--xm-sky3) 88%);
+  font-family:inherit;
+}
+.xmas-hero *{box-sizing:border-box}
+.xmas-hero .xm-art>*{position:absolute}
+.xmas-hero .xm-art svg{display:block}
+
+.xmas-hero .xm-star{width:2px;height:2px;background:#fff;border-radius:50%;animation:xm-tw 3s ease-in-out infinite}
+@keyframes xm-tw{50%{opacity:.15}}
+.xmas-hero .xm-aur{left:-10%;right:-10%;top:3%;height:48%;filter:blur(38px);opacity:.55;
+  background:linear-gradient(100deg,transparent 4%,rgba(255,120,150,.55) 28%,rgba(255,200,120,.35) 52%,rgba(255,100,140,.5) 76%,transparent 96%);
+  animation:xm-aur 16s ease-in-out infinite alternate}
+.xmas-hero .xm-aur.b{top:12%;height:36%;opacity:.35;animation-duration:22s;animation-direction:alternate-reverse}
+@keyframes xm-aur{to{transform:translateX(7%) skewX(-9deg) scaleY(1.2);opacity:.3}}
+
+.xmas-hero .xm-track{left:0;display:flex;width:max-content;will-change:transform;animation:xm-scroll var(--d) linear infinite}
+.xmas-hero .xm-track svg{flex:none}
+@keyframes xm-scroll{to{transform:translateX(-33.3333%)}}
+
+.xmas-hero .xm-ground{left:0;right:0;bottom:0;height:110px;z-index:3;background:linear-gradient(var(--xm-snow),var(--xm-page))}
+.xmas-hero .xm-rail{left:0;right:0;bottom:58px;height:12px;z-index:4;
+  background:linear-gradient(#b9c2cc 0 3px,#6a727c 3px 5px,transparent 5px),repeating-linear-gradient(90deg,#5b3d24 0 16px,transparent 16px 40px);
+  animation:xm-sleep 1s linear infinite}
+@keyframes xm-sleep{from{background-position:0 0,0 0}to{background-position:0 0,-200px 0}}
+.xmas-hero .xm-edge{bottom:92px;aspect-ratio:100/160;z-index:4}
+
+.xmas-hero .xm-train{right:3vw;bottom:68px;height:var(--xm-h);aspect-ratio:1120/200;z-index:5;overflow:visible;
+  animation:xm-enter 5.5s cubic-bezier(.16,.8,.24,1) both}
+@keyframes xm-enter{from{transform:translateX(-130vw)}to{transform:none}}
+.xmas-hero .spin{transform-box:fill-box;transform-origin:center;animation:xm-spin .55s linear infinite}
+.xmas-hero .spin.s{animation-duration:.4s}
+@keyframes xm-spin{to{transform:rotate(360deg)}}
+.xmas-hero .rock{animation:xm-rock .28s ease-in-out infinite alternate}
+@keyframes xm-rock{to{transform:translateY(-1.6px)}}
+.xmas-hero .rod{animation:xm-rod .55s linear infinite}
+@keyframes xm-rod{0%,100%{transform:translate(0,-6px)}25%{transform:translate(6px,0)}50%{transform:translate(0,6px)}75%{transform:translate(-6px,0)}}
+.xmas-hero .puff{opacity:0;transform-box:fill-box;transform-origin:center;animation:xm-puff 4.5s ease-out infinite}
+@keyframes xm-puff{0%{transform:translate(0,0) scale(.4);opacity:.95}100%{transform:translate(-270px,-130px) scale(4);opacity:0}}
+.xmas-hero .bulb{animation:xm-blink 1.4s ease-in-out infinite}
+@keyframes xm-blink{50%{opacity:.25}}
+.xmas-hero .wave{transform-box:fill-box;transform-origin:50% 100%;animation:xm-wave 1s ease-in-out infinite alternate}
+@keyframes xm-wave{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.xmas-hero .beam{animation:xm-flick 2.4s ease-in-out infinite}
+@keyframes xm-flick{50%{opacity:.7}}
+.xmas-hero .l0{animation:xm-lt 1.8s ease-in-out infinite}
+.xmas-hero .l1{animation:xm-lt 1.8s ease-in-out .6s infinite}
+.xmas-hero .l2{animation:xm-lt 1.8s ease-in-out 1.2s infinite}
+@keyframes xm-lt{50%{opacity:.2}}
+
+.xmas-hero .xm-snow{left:0;top:0;width:100%;height:100%;z-index:8;pointer-events:none;position:absolute}
+
+@media (prefers-reduced-motion:reduce){
+  .xmas-hero *{animation:none!important}
+}

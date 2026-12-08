@@ -13,6 +13,7 @@ import SymposiumBrochure from "@/components/SymposiumBrochure";
 import SymposiumSpeakers from "@/components/SymposiumSpeakers";
 import SymposiumPopBlast from "@/components/SymposiumPopBlast";
 import ChristmasSnowfall from "@/components/ChristmasSnowfall";
+import ChristmasTrainBanner from "@/components/ChristmasTrainBanner";
 
 export default async function HomePage() {
   const [{ fundedProjects, phdProjects, studentProjects }, events, members, publications] =
@@ -45,6 +46,9 @@ export default async function HomePage() {
           ))}
         </div>
       </a>
+
+      {/* ── CHRISTMAS TRAIN BANNER ── */}
+      <ChristmasTrainBanner />
 
       {/* ── NATIONAL STROKE SYMPOSIUM 2026 ── */}
       <section id="symposium-2026" className="scroll-mt-24" style={{ background: "#FAFAF8" }}>
