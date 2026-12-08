@@ -82,7 +82,7 @@ export default async function HomePage() {
               href="https://forms.gle/wY3pgFD9hSGxT8Vw6"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm border border-[#B84A18]/30 text-[#B84A18] hover:bg-[#FBF0E8] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm border border-[#FFD166]/60 text-[#FFD166] hover:bg-white/10 transition-colors"
             >
               Submit Abstract <ArrowRight className="h-4 w-4" />
             </a>

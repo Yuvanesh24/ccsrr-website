@@ -218,30 +218,52 @@
 
 /* -- Christmas theme (homepage only) -- */
 .christmas-home {
-  background: #e6bdc3;
+  background: #4d0c17;
+  color: #fff3ee;
 }
 .christmas-home section {
-  background-color: #e6bdc3 !important;
+  background-color: #4d0c17 !important;
 }
 .christmas-home section[style*="linear-gradient(135deg"] {
-  background: linear-gradient(135deg, #5a0e1c 0%, #7c1526 45%, #3a0a12 100%) !important;
+  background: linear-gradient(135deg, #2b060d 0%, #4d0c17 45%, #7a1226 100%) !important;
 }
 .christmas-home section[style*="linear-gradient(180deg"] {
-  background: linear-gradient(180deg, #e6bdc3 0%, #d9a3ad 100%) !important;
+  background: linear-gradient(180deg, #4d0c17 0%, #360811 100%) !important;
 }
 .christmas-home section.bg-white,
 .christmas-home section[style*="#ffffff"] {
-  background-color: #f7e9eb !important;
+  background-color: #42090f !important;
 }
 .christmas-home .marquee-bar {
   background: linear-gradient(90deg, #4a0a14 0%, #8c1424 50%, #4a0a14 100%);
 }
 .christmas-home .hero-cta-primary {
-  background: #a5122a;
+  background: #cf1a36;
 }
 .christmas-home .hero-cta-primary:hover {
-  background: #831023;
+  background: #a8122a;
 }
+
+/* Light text on the deep-red sections. White cards restore their own colours below. */
+.christmas-home [class~="text-[#1C1C1A]"] { color: #fff3ee; }
+.christmas-home [class~="text-[#6B6860]"] { color: #f0c4cc; }
+.christmas-home [class~="text-[#4A4845]"] { color: #f7dde2; }
+.christmas-home [class~="text-[#8A867E]"] { color: #e3aeba; }
+.christmas-home [class~="text-[#B84A18]"] { color: #ffc08a; }
+.christmas-home [class~="hover:text-[#963C14]"]:hover { color: #ffe0c2; }
+
+.christmas-home .card-base [class~="text-[#1C1C1A]"],
+.christmas-home .bg-white:not(section) [class~="text-[#1C1C1A]"] { color: #1c1c1a; }
+.christmas-home .card-base [class~="text-[#6B6860]"],
+.christmas-home .bg-white:not(section) [class~="text-[#6B6860]"] { color: #6b6860; }
+.christmas-home .card-base [class~="text-[#4A4845]"],
+.christmas-home .bg-white:not(section) [class~="text-[#4A4845]"] { color: #4a4845; }
+.christmas-home .card-base [class~="text-[#8A867E]"],
+.christmas-home .bg-white:not(section) [class~="text-[#8A867E]"] { color: #8a867e; }
+.christmas-home .card-base [class~="text-[#B84A18]"],
+.christmas-home .bg-white:not(section) [class~="text-[#B84A18]"] { color: #b84a18; }
+.christmas-home .card-base [class~="hover:text-[#963C14]"]:hover,
+.christmas-home .bg-white:not(section) [class~="hover:text-[#963C14]"]:hover { color: #963c14; }
 
 .christmas-snow {
   position: fixed;
@@ -273,10 +295,10 @@
 /* ── Christmas train banner (homepage, above the symposium) ── */
 .xmas-hero{
   --xm-sky1:#3a0912; --xm-sky2:#5e0f20; --xm-sky3:#8e1a2e;
-  --xm-snow:#fbf1f3; --xm-page:#FAFAF8; /* colour of the section directly below */
+  --xm-snow:#fbf1f3; --xm-page:#4d0c17; /* colour of the section directly below */
   --xm-gold:#ffd166; --xm-h:190px;
   /* The scene is drawn on a 440px-tall canvas and scaled down to a slim strip. */
-  --xm-k:0.2364;
+  --xm-k:0.3227;
   position:relative;width:100%;height:calc(440px * var(--xm-k));overflow:hidden;isolation:isolate;
   background:linear-gradient(var(--xm-sky1) 0%,var(--xm-sky2) 52%,var(--xm-sky3) 88%);
   font-family:inherit;
@@ -309,9 +331,9 @@
 @keyframes xm-sleep{from{background-position:0 0,0 0}to{background-position:0 0,-200px 0}}
 .xmas-hero .xm-edge{bottom:92px;aspect-ratio:100/160;z-index:4}
 
-.xmas-hero .xm-train{right:3vw;bottom:68px;height:var(--xm-h);aspect-ratio:1120/200;z-index:5;overflow:visible;
-  animation:xm-enter 12s cubic-bezier(.4,0,.2,1) both}
-@keyframes xm-enter{from{transform:translateX(calc(-100vw / var(--xm-k)))}to{transform:none}}
+.xmas-hero .xm-train{left:0;bottom:68px;height:var(--xm-h);aspect-ratio:1120/200;z-index:5;overflow:visible;
+  will-change:transform;animation:xm-ride 26s linear infinite}
+@keyframes xm-ride{from{transform:translateX(-100%)}to{transform:translateX(calc(100vw / var(--xm-k)))}}
 .xmas-hero .spin{transform-box:fill-box;transform-origin:center;animation:xm-spin .55s linear infinite}
 .xmas-hero .spin.s{animation-duration:.4s}
 @keyframes xm-spin{to{transform:rotate(360deg)}}
@@ -335,7 +357,8 @@
 .xmas-hero .xm-snow{left:0;top:0;width:100%;height:100%;z-index:8;pointer-events:none;position:absolute}
 
 @media (max-width:639px){
-  .xmas-hero{--xm-k:0.2}
+  .xmas-hero{--xm-k:0.2864}
+  .xmas-hero .xm-train{animation-duration:22s}
 }
 
 @media (prefers-reduced-motion:reduce){
