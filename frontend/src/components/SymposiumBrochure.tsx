@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const PDF_HREF = "/symposium/stroke-symposium-2026-brochure.pdf";
 
-const pages = [1, 2, 3, 4].map((page) => ({
+const pages = [1, 2, 3, 4, 5, 6, 7].map((page) => ({
   page,
   src: `/symposium/stroke-symposium-2026-brochure-p${page}.jpg`,
   alt: `National Stroke Symposium 2026 brochure — page ${page}`,
