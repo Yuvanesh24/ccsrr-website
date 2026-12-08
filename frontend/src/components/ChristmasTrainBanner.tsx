@@ -263,24 +263,36 @@ export default function ChristmasTrainBanner() {
       return o;
     }
 
-    const wagon = (x: number, i: number, col: string, dark: string, _label: string, seed: number) =>
+    const wagon = (x: number, i: number, col: string, dark: string, seed: number, extra = "") =>
       car(
         x,
         i,
         `<rect x="0" y="160" width="190" height="12" fill="#1d1d1d"/><rect x="0" y="118" width="190" height="44" rx="4" fill="${col}"/>
      <rect x="0" y="132" width="190" height="2" fill="#000" opacity=".2"/><rect x="-2" y="114" width="194" height="6" rx="3" fill="${dark}"/>
      <rect x="0" y="156" width="190" height="3" fill="#ffd166" opacity=".8"/>
-     ${load(seed)}${wheel(36, 186, 12, "s")}${wheel(154, 186, 12, "s")}`
+     ${load(seed)}${extra}${wheel(36, 186, 12, "s")}${wheel(154, 186, 12, "s")}`
       );
+
+    /* Tenth-anniversary flag that flies from the last coach. */
+    const anniversaryFlag = (x: number) =>
+      `<g class="flagpole">
+    <rect x="${x - 1.5}" y="-80" width="3" height="194" rx="1.5" fill="#efe5d6"/>
+    <circle cx="${x}" cy="-80" r="4.5" fill="#ffd166"/><circle cx="${x}" cy="-80" r="2" fill="#b3261e"/></g>
+    <g class="flag">
+    <path d="M${x},-72 L${x - 198},-66 L${x - 212},-37 L${x - 198},-8 L${x},0 Z" fill="#ffd166" stroke="#8a5f0e" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M${x - 6},-65 L${x - 6},-6" stroke="#b3261e" stroke-width="2" opacity=".45"/>
+    <text x="${x - 101}" y="-26" text-anchor="middle" font-family="'Trebuchet MS',Verdana,sans-serif" font-size="40" font-weight="800" fill="#6e1424" textLength="180" lengthAdjust="spacingAndGlyphs">10 YEARS</text>
+    </g>`;
 
     let bulbs = "";
     for (let x = 12, k = 0; x <= 218; x += 15, k++)
       bulbs += `<circle class="bulb" style="animation-delay:${-(k % 4) * 0.35}s" cx="${x}" cy="50" r="3.6" fill="${["#ff4d4d", "#ffd34d", "#5dd6ff", "#7dff8a"][k % 4]}"/>`;
 
-    const santaCar = car(
-      612,
-      3,
-      `<rect x="0" y="160" width="230" height="12" fill="#1d1d1d"/>
+    const santa = (x: number, i: number) =>
+      car(
+        x,
+        i,
+        `<rect x="0" y="160" width="230" height="12" fill="#1d1d1d"/>
      <rect x="0" y="40" width="230" height="122" rx="8" fill="#b71c1c"/>
      <rect x="0" y="146" width="230" height="16" fill="#8e1313"/><rect x="0" y="140" width="230" height="4" fill="#ffd166"/>
      <path d="M-6,46H236V40Q236,28 222,28H8Q-6,28 -6,40Z" fill="#5a0f0f"/><rect x="0" y="22" width="230" height="10" rx="5" fill="#fff"/>
@@ -306,10 +318,11 @@ export default function ChristmasTrainBanner() {
      ${wheel(40, 186, 12, "s")}${wheel(190, 186, 12, "s")}`
     );
 
-    const engine = car(
-      856,
-      4,
-      `<polygon class="beam" points="216,108 520,20 520,196 216,120" fill="url(#beam)"/>
+    const engine = (x: number, i: number) =>
+      car(
+        x,
+        i,
+        `<polygon class="beam" points="216,108 520,20 520,196 216,120" fill="url(#beam)"/>
      <circle cx="212" cy="114" r="30" fill="url(#hg)"/>
      <rect x="0" y="150" width="242" height="20" fill="#1d1d1d"/>
      <rect x="60" y="92" width="150" height="60" rx="26" fill="#b71c1c"/>
@@ -336,21 +349,34 @@ export default function ChristmasTrainBanner() {
      <rect class="rod" x="55" y="176" width="106" height="5" rx="2" fill="#b8b8b8"/>`
     );
 
-    const couplers = [190, 394, 598, 842]
-      .map((x) => `<rect x="${x}" y="164" width="14" height="5" fill="#333"/>`)
-      .join("");
+    const coachColours: [string, string][] = [
+      ["#1e7a46", "#14502e"],
+      ["#b3261e", "#7f1a14"],
+      ["#c58a1a", "#8a5f0e"],
+      ["#1f5f8b", "#163f5e"],
+    ];
+    let coaches = "";
+    let cx = 200;
+    for (let i = 0; i < 10; i++) {
+      const isSanta = i === 9;
+      const w = isSanta ? 230 : 190;
+      const [col, dark] = coachColours[i % coachColours.length];
+      coaches += isSanta
+        ? santa(cx, i)
+        : wagon(cx, i, col, dark, 11 + i * 13, i === 0 ? anniversaryFlag(34) : "");
+      coaches += `<rect x="${cx + w - 8}" y="164" width="22" height="5" fill="#333"/>`;
+      cx += w + 14;
+    }
 
     art.insertAdjacentHTML(
       "beforeend",
-      `<svg class="xm-train" viewBox="0 0 1120 200"><defs>
+      `<svg class="xm-train" viewBox="0 0 2545 200"><defs>
       <radialGradient id="warm"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f2a93b"/></radialGradient>
       <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#fff6b8" stop-opacity=".6"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></linearGradient>
       <radialGradient id="hg"><stop offset="0" stop-color="#fff6b8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b8" stop-opacity="0"/></radialGradient>
       <radialGradient id="sm"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#dbe6f0" stop-opacity=".55"/><stop offset="1" stop-color="#dbe6f0" stop-opacity="0"/></radialGradient>
       <clipPath id="sw"><rect x="12" y="62" width="128" height="72" rx="8"/></clipPath></defs>
-    ${couplers}
-    ${wagon(0, 0, "#1e7a46", "#14502e", "MERRY", 11)}${wagon(204, 1, "#b3261e", "#7f1a14", "CHRISTMAS", 23)}${wagon(408, 2, "#c58a1a", "#8a5f0e", "HO HO HO", 37)}
-    ${santaCar}${engine}</svg>`
+    ${coaches}${engine(cx, 10)}</svg>`
     );
 
     /* ---------- snowfall (canvas) ---------- */

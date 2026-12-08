@@ -331,7 +331,7 @@
 @keyframes xm-sleep{from{background-position:0 0,0 0}to{background-position:0 0,-200px 0}}
 .xmas-hero .xm-edge{bottom:92px;aspect-ratio:100/160;z-index:4}
 
-.xmas-hero .xm-train{left:0;bottom:68px;height:var(--xm-h);aspect-ratio:1120/200;z-index:5;overflow:visible;
+.xmas-hero .xm-train{left:0;bottom:68px;height:var(--xm-h);aspect-ratio:2545/200;z-index:5;overflow:visible;
   will-change:transform;animation:xm-ride 26s linear infinite}
 @keyframes xm-ride{from{transform:translateX(-100%)}to{transform:translateX(calc(100vw / var(--xm-k)))}}
 .xmas-hero .spin{transform-box:fill-box;transform-origin:center;animation:xm-spin .55s linear infinite}
@@ -345,6 +345,8 @@
 @keyframes xm-puff{0%{transform:translate(0,0) scale(.4);opacity:.95}100%{transform:translate(-270px,-130px) scale(4);opacity:0}}
 .xmas-hero .bulb{animation:xm-blink 1.4s ease-in-out infinite}
 @keyframes xm-blink{50%{opacity:.25}}
+.xmas-hero .flag{transform-box:fill-box;transform-origin:100% 12%;animation:xm-flag 3.6s ease-in-out infinite alternate}
+@keyframes xm-flag{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 .xmas-hero .wave{transform-box:fill-box;transform-origin:50% 100%;animation:xm-wave 1s ease-in-out infinite alternate}
 @keyframes xm-wave{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 .xmas-hero .beam{animation:xm-flick 2.4s ease-in-out infinite}
