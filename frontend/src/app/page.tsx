@@ -10,7 +10,6 @@ import ProjectCard from "@/components/ProjectCard";
 import EventCard from "@/components/EventCard";
 import MemberCard from "@/components/MemberCard";
 import SymposiumBrochure from "@/components/SymposiumBrochure";
-import SymposiumSpeakers from "@/components/SymposiumSpeakers";
 import SymposiumPopBlast from "@/components/SymposiumPopBlast";
 import ChristmasSnowfall from "@/components/ChristmasSnowfall";
 import ChristmasTrainBanner from "@/components/ChristmasTrainBanner";
@@ -27,7 +26,7 @@ export default async function HomePage() {
       <ChristmasSnowfall />
       {/* ── ANNOUNCEMENT MARQUEE ── */}
       <a
-        href="#symposium-2026-poster"
+        href="#symposium-2026"
         className="marquee-bar group relative block overflow-hidden border-b border-white/10"
         aria-label="Register soon for the symposium"
       >
@@ -78,52 +77,9 @@ export default async function HomePage() {
             >
               Register Now <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="https://forms.gle/wY3pgFD9hSGxT8Vw6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm border border-[#FFD166]/60 text-[#FFD166] hover:bg-white/10 transition-colors"
-            >
-              Submit Abstract <ArrowRight className="h-4 w-4" />
-            </a>
           </div>
 
-          <SymposiumSpeakers />
-
-          <SymposiumBrochure>
-            <div
-              id="symposium-2026-poster"
-              className="group relative w-full scroll-mt-24 overflow-hidden rounded-xl border border-[#E8E5E0] bg-white shadow-sm"
-            >
-              <Image
-                src="/symposium/stroke-symposium-2026-poster.jpeg"
-                alt="National Stroke Symposium 2026 poster"
-                width={1055}
-                height={1490}
-                className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-
-              {/* Tap targets over the poster's QR codes / links, so each opens its own form */}
-              <a
-                href="https://forms.gle/wY3pgFD9hSGxT8Vw6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute z-10 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A18] focus-visible:ring-offset-2"
-                style={{ left: "10%", top: "77%", width: "39%", height: "15%" }}
-                aria-label="Submit an abstract for the National Stroke Symposium 2026"
-                title="Submit Abstract"
-              />
-              <a
-                href="https://forms.gle/g9L1DWpLHeTT4Fnv6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute z-10 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84A18] focus-visible:ring-offset-2"
-                style={{ left: "50%", top: "77%", width: "44%", height: "15%" }}
-                aria-label="Register for the National Stroke Symposium 2026"
-                title="Register"
-              />
-            </div>
-          </SymposiumBrochure>
+          <SymposiumBrochure />
         </div>
       </section>
 
