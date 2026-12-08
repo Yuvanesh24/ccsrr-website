@@ -141,7 +141,7 @@ export default function ChristmasTrainBanner() {
       const d = document.createElement("div");
       d.className = "xm-track";
       d.style.cssText = `bottom:${bottom}px;--d:${dur}s;z-index:${z}`;
-      d.innerHTML = inner.repeat(3);
+      d.innerHTML = inner.repeat(12);
       art.appendChild(d);
     };
 
@@ -371,7 +371,7 @@ export default function ChristmasTrainBanner() {
     };
     size();
 
-    const N = Math.max(110, Math.min(260, Math.round(W / 6)));
+    const N = Math.max(70, Math.min(150, Math.round(W / 8)));
     for (let i = 0; i < N; i++)
       flakes.push({
         x: Math.random() * W,
@@ -435,7 +435,9 @@ export default function ChristmasTrainBanner() {
 
   return (
     <section ref={rootRef} className="xmas-hero" aria-hidden="true">
-      <div className="xm-art" aria-hidden="true" />
+      <div className="xm-stage" aria-hidden="true">
+        <div className="xm-art" aria-hidden="true" />
+      </div>
       <canvas className="xm-snow" aria-hidden="true" />
     </section>
   );
