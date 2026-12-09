@@ -276,11 +276,12 @@ export default function ChristmasTrainBanner() {
     /* Tenth-anniversary flag that ripples from the pole to its tip like it is flying. */
     const anniversaryFlag = (x: number) => {
       const len = 212;
-      const segs = 12;
-      const frames = 24;
+      const segs = 16;
+      const frames = 48;
       const waves = 1.4;
-      const amp = 22;
+      const amp = 20;
       const tip = 1.07;
+      const dur = "5.5s";
       const waveAt = (u: number, t: number) =>
         amp * u * Math.sin(2 * Math.PI * (u * waves - t));
       const yTop = (u: number, t: number) => -72 + 6 * u + waveAt(u, t);
@@ -299,23 +300,16 @@ export default function ChristmasTrainBanner() {
         return pts.join(" ") + " Z";
       };
       const clothValues = Array.from({ length: frames + 1 }, (_, i) => clothAt(i / frames)).join(";");
-      const textValues = Array.from(
-        { length: frames + 1 },
-        (_, i) => `0 ${waveAt(0.48, i / frames).toFixed(1)}`
-      ).join(";");
 
       return `<g class="flagpole">
     <rect x="${x - 1.5}" y="-80" width="3" height="194" rx="1.5" fill="#efe5d6"/>
     <circle cx="${x}" cy="-80" r="4.5" fill="#ffd166"/><circle cx="${x}" cy="-80" r="2" fill="#b3261e"/></g>
     <g class="flag">
     <path fill="#ffd166" stroke="#8a5f0e" stroke-width="2" stroke-linejoin="round" d="${clothAt(0)}">
-      <animate attributeName="d" dur="2.2s" repeatCount="indefinite" calcMode="linear" values="${clothValues}"/>
+      <animate attributeName="d" dur="${dur}" repeatCount="indefinite" calcMode="linear" values="${clothValues}"/>
     </path>
     <path d="M${x - 6},-65 L${x - 6},-6" stroke="#b3261e" stroke-width="2" opacity=".45"/>
-    <g>
-      <animateTransform attributeName="transform" type="translate" dur="2.2s" repeatCount="indefinite" calcMode="linear" values="${textValues}"/>
-      <text x="${x - 101}" y="-26" text-anchor="middle" font-family="'Trebuchet MS',Verdana,sans-serif" font-size="40" font-weight="800" fill="#6e1424" textLength="180" lengthAdjust="spacingAndGlyphs">10 YEARS</text>
-    </g>
+    <text x="${x - 101}" y="-26" text-anchor="middle" font-family="'Trebuchet MS',Verdana,sans-serif" font-size="40" font-weight="800" fill="#6e1424" textLength="180" lengthAdjust="spacingAndGlyphs">10 YEARS</text>
     </g>`;
     };
 
