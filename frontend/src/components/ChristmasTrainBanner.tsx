@@ -278,11 +278,11 @@ export default function ChristmasTrainBanner() {
       `<g class="flagpole">
     <rect x="${x - 1.5}" y="-80" width="3" height="194" rx="1.5" fill="#efe5d6"/>
     <circle cx="${x}" cy="-80" r="4.5" fill="#ffd166"/><circle cx="${x}" cy="-80" r="2" fill="#b3261e"/></g>
-    <g class="flag">
+    <g class="flag"><g class="flag-cloth">
     <path d="M${x},-72 L${x - 198},-66 L${x - 212},-37 L${x - 198},-8 L${x},0 Z" fill="#ffd166" stroke="#8a5f0e" stroke-width="2" stroke-linejoin="round"/>
     <path d="M${x - 6},-65 L${x - 6},-6" stroke="#b3261e" stroke-width="2" opacity=".45"/>
     <text x="${x - 101}" y="-26" text-anchor="middle" font-family="'Trebuchet MS',Verdana,sans-serif" font-size="40" font-weight="800" fill="#6e1424" textLength="180" lengthAdjust="spacingAndGlyphs">10 YEARS</text>
-    </g>`;
+    </g></g>`;
 
     let bulbs = "";
     for (let x = 12, k = 0; x <= 218; x += 15, k++)

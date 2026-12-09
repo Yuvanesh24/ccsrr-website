@@ -345,8 +345,20 @@
 @keyframes xm-puff{0%{transform:translate(0,0) scale(.4);opacity:.95}100%{transform:translate(-270px,-130px) scale(4);opacity:0}}
 .xmas-hero .bulb{animation:xm-blink 1.4s ease-in-out infinite}
 @keyframes xm-blink{50%{opacity:.25}}
-.xmas-hero .flag{transform-box:fill-box;transform-origin:100% 12%;animation:xm-flag 3.6s ease-in-out infinite alternate}
-@keyframes xm-flag{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.xmas-hero .flag{transform-box:fill-box;transform-origin:100% 50%;animation:xm-flag 3.2s ease-in-out infinite}
+.xmas-hero .flag-cloth{transform-box:fill-box;transform-origin:100% 50%;animation:xm-flutter 1.5s ease-in-out infinite}
+@keyframes xm-flag{
+  0%{transform:rotate(-9deg)}
+  28%{transform:rotate(3deg)}
+  52%{transform:rotate(9deg)}
+  76%{transform:rotate(-2deg)}
+  100%{transform:rotate(-9deg)}
+}
+@keyframes xm-flutter{
+  0%{transform:rotate(4deg)}
+  50%{transform:rotate(-4deg)}
+  100%{transform:rotate(4deg)}
+}
 .xmas-hero .wave{transform-box:fill-box;transform-origin:50% 100%;animation:xm-wave 1s ease-in-out infinite alternate}
 @keyframes xm-wave{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 .xmas-hero .beam{animation:xm-flick 2.4s ease-in-out infinite}
